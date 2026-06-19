@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RISE A π DRAGON — AAA Web3 Dragon RPG · Pi Network</title>
+  <meta name="description" content="Every dragon is genetically unique, permanently owned, and bonded for life. A next-generation Web3 dragon raising, evolution, and battle RPG native to Pi Network.">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+    @keyframes twinkle { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+    @keyframes pulse-glow { 0%,100% { box-shadow: 0 0 30px rgba(251,191,36,0.3); } 50% { box-shadow: 0 0 60px rgba(251,191,36,0.6); } }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    @keyframes rotate-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; min-height: 100vh;
+      background: radial-gradient(ellipse at top, #1A0B2E 0%, #0B0420 70%);
+      color: #F5F1E8;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Star field */
+    .stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .stars::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 13% 22%, rgba(245,241,232,0.9), transparent),
+        radial-gradient(1px 1px at 27% 67%, rgba(245,241,232,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 44% 18%, rgba(251,191,36,0.8), transparent),
+        radial-gradient(1px 1px at 62% 41%, rgba(245,241,232,0.6), transparent),
+        radial-gradient(1px 1px at 78% 28%, rgba(139,92,246,0.9), transparent),
+        radial-gradient(1.5px 1.5px at 88% 73%, rgba(245,241,232,0.7), transparent),
+        radial-gradient(1px 1px at 19% 84%, rgba(245,241,232,0.5), transparent),
+        radial-gradient(1px 1px at 36% 49%, rgba(245,241,232,0.8), transparent),
+        radial-gradient(1px 1px at 55% 88%, rgba(251,191,36,0.6), transparent),
+        radial-gradient(1px 1px at 71% 62%, rgba(245,241,232,0.7), transparent),
+        radial-gradient(1px 1px at 92% 12%, rgba(245,241,232,0.9), transparent),
+        radial-gradient(1px 1px at 8% 54%, rgba(139,92,246,0.7), transparent);
+      animation: twinkle 4s ease-in-out infinite;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* Header */
+    header {
+      padding: 20px 0; border-bottom: 1px solid rgba(251,191,36,0.2);
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11,4,32,0.85); backdrop-filter: blur(10px);
+    }
+    .header-content { display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-mark {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #8B5CF6, #FBBF24);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cinzel', serif; font-weight: 900; font-size: 22px; color: white;
+    }
+    .logo-text h1 { font-family: 'Cinzel', serif; font-size: 18px; letter-spacing: 2px; color: #FBBF24; }
+    .logo-text p { font-size: 11px; opacity: 0.6; letter-spacing: 1px; }
+    .header-cta { display: flex; gap: 12px; align-items: center; }
+    .pi-badge {
+      padding: 6px 12px; border: 1px solid rgba(251,191,36,0.4);
+      border-radius: 20px; color: #FBBF24; font-size: 12px; font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* Hero */
+    .hero { padding: 60px 0 80px; text-align: center; }
+    .hero-egg {
+      width: 200px; height: 200px; margin: 0 auto 30px;
+      position: relative;
+      animation: float 4s ease-in-out infinite;
+    }
+    .hero-kicker {
+      font-size: 11px; letter-spacing: 5px; color: #FBBF24;
+      text-transform: uppercase; margin-bottom: 16px;
+      opacity: 0; animation: fadeUp 0.8s ease-out 0.2s forwards;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-weight: 900;
+      font-size: clamp(48px, 8vw, 96px);
+      line-height: 0.95; margin-bottom: 24px;
+      background: linear-gradient(135deg, #FBBF24 0%, #8B5CF6 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0; animation: fadeUp 0.8s ease-out 0.4s forwards;
+    }
+    .hero-tagline {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(16px, 2.5vw, 22px);
+      opacity: 0.85; margin-bottom: 12px; max-width: 700px;
+      margin-left: auto; margin-right: auto;
+      opacity: 0; animation: fadeUp 0.8s ease-out 0.6s forwards;
+    }
+    .hero-desc {
+      font-size: 14px; opacity: 0.6; max-width: 600px; margin: 0 auto 40px;
+      line-height: 1.7;
+      opacity: 0; animation: fadeUp 0.8s ease-out 0.8s forwards;
+    }
+    .hero-cta {
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+      opacity: 0; animation: fadeUp 0.8s ease-out 1s forwards;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 16px 32px; border-radius: 8px;
+      font-weight: 700; font-size: 15px; text-decoration: none;
+      transition: all 0.3s ease; cursor: pointer; border: none;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      color: #0B0420;
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(251,191,36,0.5); }
+    .btn-secondary {
+      background: transparent; color: #FBBF24;
+      border: 1px solid rgba(251,191,36,0.4);
+    }
+    .btn-secondary:hover { background: rgba(251,191,36,0.1); }
+
+    /* Features grid */
+    .features { padding: 80px 0; }
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: clamp(28px, 4vw, 42px);
+      text-align: center; margin-bottom: 12px; color: #FBBF24;
+    }
+    .section-subtitle {
+      text-align: center; opacity: 0.6; font-size: 15px;
+      max-width: 600px; margin: 0 auto 60px;
+    }
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      padding: 32px 24px; border-radius: 12px;
+      background: rgba(45, 27, 78, 0.4);
+      border: 1px solid rgba(251,191,36,0.2);
+      border-left: 3px solid #FBBF24;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-left-color: #8B5CF6;
+      box-shadow: 0 10px 40px rgba(139,92,246,0.2);
+    }
+    .feature-icon { font-size: 32px; margin-bottom: 16px; }
+    .feature-title {
+      font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700;
+      color: #FBBF24; margin-bottom: 8px;
+    }
+    .feature-desc { font-size: 13px; opacity: 0.75; line-height: 1.6; }
+
+    /* Stats */
+    .stats {
+      padding: 60px 0; background: rgba(26, 11, 46, 0.5);
+      border-top: 1px solid rgba(251,191,36,0.2);
+      border-bottom: 1px solid rgba(251,191,36,0.2);
+    }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 32px; text-align: center;
+    }
+    .stat-num {
+      font-family: 'Cinzel', serif; font-size: clamp(32px, 5vw, 48px);
+      font-weight: 900;
+      background: linear-gradient(135deg, #FBBF24, #8B5CF6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .stat-label { font-size: 12px; opacity: 0.7; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* Elements showcase */
+    .elements { padding: 80px 0; }
+    .element-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 16px; margin-top: 40px;
+    }
+    .element-card {
+      padding: 24px 12px; text-align: center; border-radius: 8px;
+      background: rgba(45, 27, 78, 0.3);
+      border: 1px solid rgba(251,191,36,0.15);
+      transition: all 0.3s ease;
+    }
+    .element-card:hover {
+      transform: scale(1.05);
+      background: rgba(45, 27, 78, 0.6);
+    }
+    .element-icon { font-size: 36px; margin-bottom: 8px; }
+    .element-name { font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+
+    /* Roadmap */
+    .roadmap { padding: 80px 0; }
+    .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+    .timeline::before {
+      content: ''; position: absolute; left: 20px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(180deg, #FBBF24, #8B5CF6);
+    }
+    .timeline-item {
+      position: relative; padding-left: 60px; padding-bottom: 40px;
+    }
+    .timeline-item::before {
+      content: ''; position: absolute; left: 13px; top: 4px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #FBBF24; border: 3px solid #0B0420;
+      box-shadow: 0 0 20px rgba(251,191,36,0.6);
+    }
+    .timeline-date {
+      font-family: 'Cinzel', serif; color: #FBBF24; font-size: 14px;
+      font-weight: 700; margin-bottom: 4px;
+    }
+    .timeline-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .timeline-desc { font-size: 13px; opacity: 0.7; line-height: 1.6; }
+
+    /* CTA */
+    .cta {
+      padding: 80px 0; text-align: center;
+      background: radial-gradient(ellipse at center, rgba(139,92,246,0.15) 0%, transparent 70%);
+    }
+    .cta h2 {
+      font-family: 'Cinzel', serif; font-size: clamp(28px, 4vw, 42px);
+      color: #FBBF24; margin-bottom: 16px;
+    }
+    .cta p { opacity: 0.7; max-width: 600px; margin: 0 auto 32px; font-size: 15px; }
+    .cta-buttons { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+
+    /* Footer */
+    footer {
+      padding: 40px 0; border-top: 1px solid rgba(251,191,36,0.2);
+      text-align: center;
+    }
+    .footer-mark {
+      font-family: 'Cinzel', serif; letter-spacing: 8px; font-size: 11px;
+      color: #6E5F8A; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .footer-copy { font-size: 11px; opacity: 0.5; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-title { font-size: 56px; }
+      .header-cta .pi-badge { display: none; }
+      .hero-cta { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-mark">π</div>
+          <div class="logo-text">
+            <h1>RISE A π DRAGON</h1>
+            <p>AAA WEB3 RPG · PI NETWORK</p>
+          </div>
+        </div>
+        <div class="header-cta">
+          <div class="pi-badge">⚡ Pi Native</div>
+          <a href="#play" class="btn btn-primary" style="padding: 10px 20px; font-size: 13px;">Play Demo</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-egg">
+        <svg viewBox="0 0 200 240" width="200" height="200" style="filter: drop-shadow(0 0 40px rgba(251,191,36,0.5));">
+          <defs>
+            <radialGradient id="egg-grad-hero" cx="50%" cy="35%">
+              <stop offset="0%" stop-color="#FAF6E8" />
+              <stop offset="60%" stop-color="#F2E6C9" />
+              <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.6" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="100" cy="120" rx="65" ry="85" fill="url(#egg-grad-hero)" stroke="#FBBF24" stroke-width="2" opacity="0.95" />
+          <circle cx="100" cy="130" r="22" fill="none" stroke="#FBBF24" stroke-width="2" opacity="0.6" />
+          <circle cx="100" cy="130" r="14" fill="none" stroke="#FBBF24" stroke-width="1" opacity="0.4" />
+        </svg>
+      </div>
+      <p class="hero-kicker">AAA Web3 RPG · Pi Network Flagship</p>
+      <h1 class="hero-title">RISE A π<br>DRAGON</h1>
+      <p class="hero-tagline">Every dragon is genetically unique, permanently owned, and bonded for life.</p>
+      <p class="hero-desc">A next-generation dragon raising, evolution, breeding, and combat RPG. Begin with a mysterious Pi Egg. Nurture it through ten stages of evolution. Bond with a creature whose procedural DNA makes it one-of-one forever.</p>
+      <div class="hero-cta">
+        <a href="#play" class="btn btn-primary">✨ Play Live Demo</a>
+        <a href="RISE_A_PI_DRAGON_GDD.pdf" class="btn btn-secondary" target="_blank">📄 View Full GDD (103 pages)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">Five Design Pillars</h2>
+      <p class="section-subtitle">Every feature in the game traces back to one of these five binding commitments. Anything that doesn't fit gets cut.</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <div class="feature-title">Bond</div>
+          <div class="feature-desc">A dragon that remembers every action, every meal, every battle you share. Seven bond tiers from Stranger to Legend Bond.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧬</div>
+          <div class="feature-title">Genetics</div>
+          <div class="feature-desc">Procedural DNA engine produces 10^18 unique elite combinations. No two elite dragons are ever identical — mathematically guaranteed.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚔️</div>
+          <div class="feature-title">Battle</div>
+          <div class="feature-desc">Real-time action combat with skill expression, not stat-checking. A skilled player on a weak dragon can defeat a careless player on a strong one.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <div class="feature-title">World</div>
+          <div class="feature-desc">Nine open-world regions worth exploring for their own sake. Fire Volcano, Sky Islands, Void Dimension, Cosmic Gate — each a visual identity.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-title">Ownership</div>
+          <div class="feature-desc">True Web3 ownership — your dragon, your inventory, your history. Pi Network wallet native. Gas-efficient architecture. Cross-game carryover.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💎</div>
+          <div class="feature-title">Cosmetics Only</div>
+          <div class="feature-desc">No pay-to-win, ever. No loot boxes with gameplay items. No skip-time monetization. Revenue comes from cosmetics, season pass, and land expansion.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container">
+      <div class="stat-grid">
+        <div>
+          <div class="stat-num">10¹⁸</div>
+          <div class="stat-label">Unique DNA Combos</div>
+        </div>
+        <div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">Elements + 66 Hybrids</div>
+        </div>
+        <div>
+          <div class="stat-num">10</div>
+          <div class="stat-label">Dragon Stages</div>
+        </div>
+        <div>
+          <div class="stat-num">300+</div>
+          <div class="stat-label">Skills</div>
+        </div>
+        <div>
+          <div class="stat-num">9</div>
+          <div class="stat-label">Open-World Regions</div>
+        </div>
+        <div>
+          <div class="stat-num">10M</div>
+          <div class="stat-label">5-Year MAU Target</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Elements -->
+  <section class="elements">
+    <div class="container">
+      <h2 class="section-title">The Twelve Elements</h2>
+      <p class="section-subtitle">Each element has three strengths and three weaknesses. Hybrid dragons inherit from both — opening 66 unique combinations.</p>
+      <div class="element-grid">
+        <div class="element-card"><div class="element-icon">🔥</div><div class="element-name" style="color:#DC2626">FIRE</div></div>
+        <div class="element-card"><div class="element-icon">💧</div><div class="element-name" style="color:#0EA5E9">WATER</div></div>
+        <div class="element-card"><div class="element-icon">⚡</div><div class="element-name" style="color:#FBBF24">LIGHTNING</div></div>
+        <div class="element-card"><div class="element-icon">❄️</div><div class="element-name" style="color:#60A5FA">ICE</div></div>
+        <div class="element-card"><div class="element-icon">🌿</div><div class="element-name" style="color:#16A34A">NATURE</div></div>
+        <div class="element-card"><div class="element-icon">⛏️</div><div class="element-name" style="color:#94A3B8">METAL</div></div>
+        <div class="element-card"><div class="element-icon">🌪️</div><div class="element-name" style="color:#10B981">WIND</div></div>
+        <div class="element-card"><div class="element-icon">🌍</div><div class="element-name" style="color:#92400E">EARTH</div></div>
+        <div class="element-card"><div class="element-icon">🌑</div><div class="element-name" style="color:#8B5CF6">SHADOW</div></div>
+        <div class="element-card"><div class="element-icon">☀️</div><div class="element-name" style="color:#FCD34D">LIGHT</div></div>
+        <div class="element-card"><div class="element-icon">🌌</div><div class="element-name" style="color:#0B0420; text-shadow: 0 0 8px #8B5CF6">VOID</div></div>
+        <div class="element-card"><div class="element-icon">✨</div><div class="element-name" style="color:#8B5CF6">COSMIC</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section class="roadmap">
+    <div class="container">
+      <h2 class="section-title">Roadmap to 10 Million Players</h2>
+      <p class="section-subtitle">A five-year vision: from Pi Network seeding to franchise expansion.</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">YEAR 1 · 2026</div>
+          <div class="timeline-title">Foundation & Global Launch</div>
+          <div class="timeline-desc">24-month pre-launch development completes. Soft launch in Philippines + Vietnam. Global launch with Pi Network community seeding. Target: 1.5M MAU, $65M revenue.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">YEAR 2 · 2027</div>
+          <div class="timeline-title">Expansion — New Region & First Esports</div>
+          <div class="timeline-desc">New region: Celestial Spire. First RISE A π DRAGON World Championship. Target: 3M MAU, $156M revenue.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">YEAR 3 · 2028</div>
+          <div class="timeline-title">Crossbreeding 2.0</div>
+          <div class="timeline-desc">Breeding 2.0 — triple-parent breeding, mutation surge events. Regional esports circuits. Target: 5M MAU, $360M revenue.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">YEAR 4 · 2029</div>
+          <div class="timeline-title">Console Launch</div>
+          <div class="timeline-desc">PlayStation and Xbox release. Cross-platform esports. Target: 7M MAU. Franchise recognition established.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">YEAR 5 · 2030</div>
+          <div class="timeline-title">Franchise Expansion</div>
+          <div class="timeline-desc">Sequel teaser. Franchise-wide tournament. Cross-game asset carryover. Target: 10M MAU. Pi Network flagship status secured.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="play">
+    <div class="container">
+      <h2>Begin Your Journey</h2>
+      <p>Connect your Pi Wallet. Receive a mysterious Pi Egg. Nurture it. Hatch it. Bond with a dragon whose DNA is permanently yours. The journey awaits.</p>
+      <div class="cta-buttons">
+        <a href="https://your-vercel-app.vercel.app" class="btn btn-primary" target="_blank">🎮 Play Live Demo</a>
+        <a href="RISE_A_PI_DRAGON_GDD.pdf" class="btn btn-secondary" target="_blank">📄 Download GDD PDF</a>
+      </div>
+      <p style="margin-top: 24px; font-size: 12px; opacity: 0.5;">
+        Demo runs in any modern browser · Mobile-friendly · No installation required
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-mark">Forged in the Void · Born to Rise</div>
+      <div class="footer-copy">© 2026 Studio Null · RISE A π DRAGON · Pi Network Flagship Title</div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

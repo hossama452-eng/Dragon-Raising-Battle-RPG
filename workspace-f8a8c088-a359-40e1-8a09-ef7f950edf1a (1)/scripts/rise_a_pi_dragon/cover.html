@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    @page { size: 794px 1123px; margin: 0; }
+    :root {
+      --c-bg-deep:   #0B0420;
+      --c-bg-mid:    #1A0B2E;
+      --c-bg-glow:   #2D1B4E;
+      --c-gold:      #FBBF24;
+      --c-gold-soft: #E3C66F;
+      --c-violet:    #8B5CF6;
+      --c-ember:     #DC2626;
+      --c-text:      #F5F1E8;
+      --c-muted:     #9A8FB0;
+      --c-footer:    #6E5F8A;
+    }
+    html, body {
+      margin: 0; padding: 0;
+      width: 794px; height: 1123px;
+      background: var(--c-bg-deep);
+      color: var(--c-text);
+      font-family: 'Inter', sans-serif;
+    }
+    @media screen {
+      html { height: auto; display: flex; justify-content: center; min-height: 100vh; background: var(--c-bg-deep); }
+      body { transform-origin: top center; scale: min(1, calc(100vw / 794), calc(100vh / 1123)); margin: 0 auto; box-shadow: 0 0 80px rgba(139,92,246,0.25); }
+    }
+    .cover {
+      width: 794px; height: 1123px;
+      position: relative; box-sizing: border-box;
+    }
+    /* Layer 1 — Background cosmic field (clipped) */
+    .layer-bg {
+      position: absolute; inset: 0; z-index: 1;
+      overflow: hidden;
+    }
+    .nebula-1 {
+      position: absolute;
+      top: 0; right: 0;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle at 70% 30%, rgba(139,92,246,0.20) 0%, rgba(139,92,246,0) 60%);
+    }
+    .nebula-2 {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 450px; height: 450px;
+      background: radial-gradient(circle at 30% 70%, rgba(251,191,36,0.10) 0%, rgba(251,191,36,0) 60%);
+    }
+    .nebula-3 {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(220,38,38,0.06) 0%, rgba(220,38,38,0) 55%);
+    }
+    .stars {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 13% 22%, rgba(245,241,232,0.9), transparent),
+        radial-gradient(1px 1px at 27% 67%, rgba(245,241,232,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 44% 18%, rgba(251,191,36,0.8), transparent),
+        radial-gradient(1px 1px at 62% 41%, rgba(245,241,232,0.6), transparent),
+        radial-gradient(1px 1px at 78% 28%, rgba(139,92,246,0.9), transparent),
+        radial-gradient(1.5px 1.5px at 88% 73%, rgba(245,241,232,0.7), transparent),
+        radial-gradient(1px 1px at 19% 84%, rgba(245,241,232,0.5), transparent),
+        radial-gradient(1px 1px at 36% 49%, rgba(245,241,232,0.8), transparent),
+        radial-gradient(1px 1px at 55% 88%, rgba(251,191,36,0.6), transparent),
+        radial-gradient(1px 1px at 71% 62%, rgba(245,241,232,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 92% 12%, rgba(245,241,232,0.9), transparent),
+        radial-gradient(1px 1px at 8% 54%, rgba(139,92,246,0.7), transparent),
+        radial-gradient(1px 1px at 31% 8%, rgba(245,241,232,0.6), transparent),
+        radial-gradient(1px 1px at 50% 32%, rgba(245,241,232,0.5), transparent),
+        radial-gradient(1px 1px at 67% 95%, rgba(251,191,36,0.7), transparent),
+        radial-gradient(1px 1px at 82% 51%, rgba(245,241,232,0.6), transparent);
+    }
+    /* Layer 2 — Structure */
+    .layer-struct { position: absolute; inset: 0; z-index: 2; }
+    .vline-gold {
+      position: absolute;
+      left: 50px;
+      top: 200px;
+      height: 723px;
+      width: 3px;
+      background: linear-gradient(180deg, transparent 0%, var(--c-gold) 12%, var(--c-gold) 88%, transparent 100%);
+    }
+    .corner-tl, .corner-tr, .corner-bl, .corner-br {
+      position: absolute;
+      width: 28px; height: 28px;
+      border: 1.5px solid var(--c-gold);
+      opacity: 0.55;
+    }
+    .corner-tl { top: 50px; left: 50px; border-right: none; border-bottom: none; }
+    .corner-tr { top: 50px; right: 50px; border-left: none; border-bottom: none; }
+    .corner-bl { bottom: 50px; left: 50px; border-right: none; border-top: none; }
+    .corner-br { bottom: 50px; right: 50px; border-left: none; border-top: none; }
+
+    /* Layer 3 — Content */
+    .layer-content {
+      position: absolute;
+      left: 110px; right: 95px; top: 0; bottom: 0;
+      z-index: 3;
+    }
+    .top-stamp {
+      position: absolute;
+      top: 110px;
+      left: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt;
+      color: var(--c-gold);
+      letter-spacing: 4px;
+      opacity: 0.85;
+    }
+    .kicker {
+      position: absolute;
+      top: 230px;
+      left: 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 10pt;
+      font-weight: 500;
+      color: var(--c-gold);
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+    .kicker .dot {
+      display: inline-block;
+      width: 4px; height: 4px;
+      background: var(--c-violet);
+      border-radius: 50%;
+      vertical-align: middle;
+      margin: 0 14px 2px 14px;
+    }
+    .title-block {
+      position: absolute;
+      top: 290px;
+      left: 0; right: 0;
+    }
+    .title-riserise {
+      font-family: 'Cinzel', serif;
+      font-size: 22pt;
+      font-weight: 400;
+      color: var(--c-gold-soft);
+      letter-spacing: 12px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      opacity: 0.85;
+    }
+    .title-main {
+      font-family: 'Cinzel', serif;
+      font-size: 64pt;
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--c-gold-soft);
+      letter-spacing: 2px;
+      margin: 0;
+    }
+    .title-tagline {
+      margin-top: 40px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15pt;
+      font-weight: 400;
+      color: var(--c-gold);
+      letter-spacing: 0.5px;
+      max-width: 560px;
+      line-height: 1.5;
+    }
+    .summary {
+      position: absolute;
+      top: 620px;
+      left: 0;
+      max-width: 540px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11pt;
+      line-height: 1.75;
+      color: var(--c-text);
+      opacity: 0.88;
+      font-weight: 300;
+    }
+    .summary strong {
+      color: var(--c-gold);
+      font-weight: 600;
+    }
+    .pillars {
+      position: absolute;
+      top: 790px;
+      left: 0; right: 0;
+      display: flex;
+      gap: 18px;
+    }
+    .pillar {
+      flex: 1;
+      padding: 18px 16px;
+      background: rgba(45, 27, 78, 0.4);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-left: 2px solid var(--c-gold);
+    }
+    .pillar-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8pt;
+      color: var(--c-gold);
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .pillar-name {
+      font-family: 'Cinzel', serif;
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--c-text);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .pillar-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 9pt;
+      color: var(--c-muted);
+      line-height: 1.4;
+      font-weight: 300;
+    }
+    .meta-block {
+      position: absolute;
+      top: 950px;
+      left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .meta-left {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt;
+      color: var(--c-muted);
+      letter-spacing: 2px;
+      line-height: 1.7;
+    }
+    .meta-left .label {
+      color: var(--c-gold);
+      margin-right: 8px;
+    }
+    .meta-right {
+      text-align: right;
+      font-family: 'Cinzel', serif;
+      font-size: 10pt;
+      color: var(--c-gold);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    .meta-right .version {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8pt;
+      color: var(--c-muted);
+      letter-spacing: 2px;
+      margin-top: 6px;
+      text-transform: none;
+    }
+    .bottom-stamp {
+      position: absolute;
+      bottom: 70px;
+      left: 0; right: 0;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 8pt;
+      color: var(--c-footer);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <div class="layer-bg">
+      <div class="nebula-1"></div>
+      <div class="nebula-2"></div>
+      <div class="nebula-3"></div>
+      <div class="stars"></div>
+    </div>
+
+    <div class="layer-struct">
+      <div class="vline-gold"></div>
+      <div class="corner-tl"></div>
+      <div class="corner-tr"></div>
+      <div class="corner-bl"></div>
+      <div class="corner-br"></div>
+    </div>
+
+    <div class="layer-content">
+      <div class="top-stamp">GDD / 2026 / STUDIO NULL</div>
+
+      <div class="kicker">AAA WEB3 RPG<span class="dot"></span>PI NETWORK FLAGSHIP</div>
+
+      <div class="title-block">
+        <div class="title-riserise">RISE A</div>
+        <h1 class="title-main">&#x3A0; &amp; DRAGON</h1>
+        <div class="title-tagline">
+          A next-generation dragon raising, evolution, breeding, and combat RPG. Every dragon is genetically unique, permanently owned, and bonded for life.
+        </div>
+      </div>
+
+      <div class="summary">
+        This is the complete production-ready Game Design Document for RISE A PI DRAGON, a flagship Web3 ecosystem title built for the Pi Network community. Players begin with a mysterious Pi Egg, nurture it through ten stages of evolution, and bond with a dragon whose procedural DNA makes it one-of-one forever. The document covers vision, core systems, combat, world design, economy, Web3 architecture, technical implementation, UI/UX, audio, asset pipeline, business model, live-ops roadmap, budget, and team structure across approximately 120 pages of AAA studio specification.
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-num">01 / FOUNDATION</div>
+          <div class="pillar-name">Bond</div>
+          <div class="pillar-desc">A dragon that remembers every action, every meal, every battle. Permanent emotional attachment.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02 / SYSTEM</div>
+          <div class="pillar-name">Genetics</div>
+          <div class="pillar-desc">Procedural DNA engine ensures no two elite dragons are ever identical. On-chain permanence.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03 / OWNERSHIP</div>
+          <div class="pillar-name">Web3</div>
+          <div class="pillar-desc">Pi Network wallet native. True asset ownership, decentralized inventory, gas-efficient architecture.</div>
+        </div>
+      </div>
+
+      <div class="meta-block">
+        <div class="meta-left">
+          <div><span class="label">DOC:</span>GAME DESIGN DOCUMENT v1.0</div>
+          <div><span class="label">PAGES:</span>~120</div>
+          <div><span class="label">STATUS:</span>PRODUCTION-READY SPEC</div>
+        </div>
+        <div class="meta-right">
+          STUDIO NULL<br>
+          <span class="version">EDITION 2026.06</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-stamp">FORGED IN THE VOID &middot; BORN TO RISE</div>
+  </div>
+</body>
+</html>
